@@ -1,0 +1,56 @@
+{
+  "name": "faaah",
+  "displayName": "Faaah Error Sound",
+  "description": "Plays faaah.mp3 when errors occur",
+  "version": "0.0.5",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "faaah.playSound",
+        "title": "Play Faaah Sound"
+      }
+    ],
+    "configuration": {
+      "title": "Faaah",
+      "properties": {
+        "faaah.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable faaah sound on errors"
+        },
+        "faaah.playOnTerminalError": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when terminal shows errors"
+        },
+        "faaah.playOnDiagnosticError": {
+          "type": "boolean",
+          "default": false,
+          "description": "Play sound when code errors are detected"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.109.0",
+    "typescript": "^5.3.3"
+  }
+}
